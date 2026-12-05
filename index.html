@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistem Informasi — Content Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="bar"></div>
+    <div id="glow"></div>
+
+    <nav>
+      <div class="wrap">
+        <a href="#hero" class="logo"><i></i>Sistem Informasi</a>
+        <button id="burger" aria-label="Menu">☰</button>
+        <ul id="menu">
+          <li><a href="#tentang">Prodi</a></li>
+          <li><a href="#fitur">CMS</a></li>
+          <li><a href="#kurikulum">Kurikulum</a></li>
+          <li><a href="#karier">Karier</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#tim">Tim</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+          <li><button id="theme" aria-label="Ganti tema">🌙</button></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header id="hero">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="tag">🎓 Mata Kuliah Wajib · Prodi Sistem Informasi</span>
+          <h1>
+            Content Management System ala Mahasiswa
+            <span class="g" id="typed"></span><span class="caret"></span>
+          </h1>
+          <p>
+            Sistem Informasi menggabungkan teknologi, data, dan bisnis. Di mata
+            kuliah CMS, kita belajar mengelola konten website secara mudah,
+            rapi, dan modern.
+          </p>
+          <div class="btns">
+            <a href="#galeri" class="btn p">Lihat Galeri</a>
+            <a href="#kurikulum" class="btn o">Lihat Kurikulum</a>
+          </div>
+        </div>
+        <div class="mock" id="mock">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="row">
+            <b></b>
+            <div></div>
+            <em>Publish</em>
+          </div>
+          <div class="row">
+            <b></b>
+            <div></div>
+            <em>Draft</em>
+          </div>
+          <div class="row">
+            <b></b>
+            <div></div>
+            <em>Publish</em>
+          </div>
+          <div class="row">
+            <b></b>
+            <div></div>
+            <em>Review</em>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="marq"><div id="mq"></div></div>
+
+    <section id="tentang">
+      <div class="wrap">
+        <h2 class="rv">Tentang Sistem Informasi</h2>
+        <p class="sub rv">
+          Prodi Sistem Informasi mempelajari cara membangun dan mengelola sistem
+          yang mengolah data menjadi informasi untuk mengambil keputusan, mulai
+          dari aplikasi web, basis data, sampai analisis bisnis.
+        </p>
+        <div class="about rv">
+          <div class="pill">
+            <b>💡</b>
+            <h3>Visi</h3>
+            <p>
+              Melahirkan lulusan yang paham teknologi sekaligus kebutuhan
+              bisnis.
+            </p>
+          </div>
+          <div class="pill">
+            <b>🧭</b>
+            <h3>Fokus belajar</h3>
+            <p>
+              Pemrograman web, basis data, analisis sistem, dan manajemen proyek
+              TI.
+            </p>
+          </div>
+          <div class="pill">
+            <b>🤝</b>
+            <h3>Gaya belajar</h3>
+            <p>
+              Banyak praktik, tugas proyek, dan kerja tim seperti di dunia
+              kerja.
+            </p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="rv">
+            <b data-n="43">0</b><span>Persen website dunia memakai CMS</span>
+          </div>
+          <div class="rv">
+            <b data-n="100">0</b
+            ><span>Persen konten bisa dikelola mandiri</span>
+          </div>
+          <div class="rv">
+            <b data-n="24">0</b><span>Jam akses kapan saja</span>
+          </div>
+          <div class="rv">
+            <b data-n="3">0</b><span>Peran: admin, editor, penulis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur">
+      <div class="wrap">
+        <h2 class="rv">Fitur utama</h2>
+        <p class="sub rv">
+          Hal yang membuat CMS dipakai di kampus, perusahaan, dan media.
+        </p>
+        <div class="grid">
+          <div class="card rv">
+            <div class="ic">📝</div>
+            <h3>Editor konten</h3>
+            <p>
+              Tulis artikel dan pengumuman seperti memakai aplikasi dokumen.
+            </p>
+          </div>
+          <div class="card rv">
+            <div class="ic">🖼️</div>
+            <h3>Manajemen media</h3>
+            <p>
+              Simpan dan atur foto serta video dalam satu perpustakaan media.
+            </p>
+          </div>
+          <div class="card rv">
+            <div class="ic">👥</div>
+            <h3>Hak akses</h3>
+            <p>Tiap pengguna punya peran dan batas wewenang yang jelas.</p>
+          </div>
+          <div class="card rv">
+            <div class="ic">🎨</div>
+            <h3>Tema dan template</h3>
+            <p>Ganti tampilan tanpa mengubah isi konten.</p>
+          </div>
+          <div class="card rv">
+            <div class="ic">🔍</div>
+            <h3>SEO bawaan</h3>
+            <p>Judul, deskripsi, dan tautan ramah mesin pencari.</p>
+          </div>
+          <div class="card rv">
+            <div class="ic">🔒</div>
+            <h3>Keamanan</h3>
+            <p>
+              Login, pencadangan, dan riwayat revisi menjaga data tetap aman.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="alur">
+      <div class="wrap">
+        <h2 class="rv">Cara kerja CMS</h2>
+        <p class="sub rv">Dari ide sampai tayang, alurnya selalu sama.</p>
+        <div class="steps">
+          <div class="step rv l">
+            <h3>Buat konten</h3>
+            <p>Penulis menyusun teks, foto, dan video.</p>
+          </div>
+          <div class="step rv">
+            <h3>Review</h3>
+            <p>Editor memeriksa dan memberi catatan.</p>
+          </div>
+          <div class="step rv">
+            <h3>Terbitkan</h3>
+            <p>Admin menekan tombol publish.</p>
+          </div>
+          <div class="step rv r">
+            <h3>Pantau</h3>
+            <p>Lihat jumlah pembaca dan perbarui bila perlu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kurikulum">
+      <div class="wrap">
+        <h2 class="rv">Kurikulum Sistem Informasi</h2>
+        <p class="sub rv">
+          Pilih semester untuk melihat mata kuliah yang dipelajari. Isi bisa
+          kamu sesuaikan dengan kampusmu.
+        </p>
+        <div class="tabs rv" id="tabs"></div>
+        <div class="tabbody rv" id="tabbody"></div>
+      </div>
+    </section>
+
+    <section id="karier">
+      <div class="wrap">
+        <h2 class="rv">Prospek karier</h2>
+        <p class="sub rv">
+          Lulusan Sistem Informasi dibutuhkan di hampir semua industri.
+        </p>
+        <div class="grid">
+          <div class="card rv">
+            <div class="ic">💻</div>
+            <h3>Web Developer</h3>
+            <p>Membangun dan merawat website serta aplikasi web.</p>
+          </div>
+          <div class="card rv">
+            <div class="ic">📊</div>
+            <h3>Data Analyst</h3>
+            <p>Mengolah data menjadi laporan dan wawasan bisnis.</p>
+          </div>
+          <div class="card rv">
+            <div class="ic">🧩</div>
+            <h3>System Analyst</h3>
+            <p>Menjembatani kebutuhan pengguna dengan tim teknis.</p>
+          </div>
+          <div class="card rv">
+            <div class="ic">🗂️</div>
+            <h3>Database Admin</h3>
+            <p>Menjaga data tetap aman, cepat, dan tertata.</p>
+          </div>
+          <div class="card rv">
+            <div class="ic">📱</div>
+            <h3>Product Manager</h3>
+            <p>
+              Mengarahkan pengembangan produk digital dari ide sampai rilis.
+            </p>
+          </div>
+          <div class="card rv">
+            <div class="ic">🛡️</div>
+            <h3>IT Consultant</h3>
+            <p>Memberi saran strategi teknologi untuk perusahaan.</p>
+          </div>
+        </div>
+        <h3 class="rv" style="margin: 50px 0 16px">Teknologi yang dipakai</h3>
+        <div class="chips rv" id="chips"></div>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <div class="wrap">
+        <h2 class="rv">Galeri foto</h2>
+        <p class="sub rv">
+          Klik kotak kosong untuk memilih foto, atau isi atribut
+          <code>src</code> di file HTML dengan nama foto kamu.
+        </p>
+        <div class="gal">
+          <div class="slot big rv">
+            <img src="foto/1.jpg" alt="Foto 1" />
+            <div class="ph"><b>📷</b>Tempel foto 1<br />foto/1.jpg</div>
+            <div class="cap">Judul foto 1</div>
+          </div>
+          <div class="slot rv">
+            <img src="foto/2.jpg" alt="Foto 2" />
+            <div class="ph"><b>📷</b>Foto 2</div>
+            <div class="cap">Judul foto 2</div>
+          </div>
+          <div class="slot rv">
+            <img src="foto/3.jpg" alt="Foto 3" />
+            <div class="ph"><b>📷</b>Foto 3</div>
+            <div class="cap">Judul foto 3</div>
+          </div>
+          <div class="slot wide rv">
+            <img src="foto/4.jpg" alt="Foto 4" />
+            <div class="ph"><b>📷</b>Foto 4</div>
+            <div class="cap">Judul foto 4</div>
+          </div>
+          <div class="slot rv">
+            <img src="foto/5.jpg" alt="Foto 5" />
+            <div class="ph"><b>📷</b>Foto 5</div>
+            <div class="cap">Judul foto 5</div>
+          </div>
+          <div class="slot rv">
+            <img src="foto/6.jpg" alt="Foto 6" />
+            <div class="ph"><b>📷</b>Foto 6</div>
+            <div class="cap">Judul foto 6</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="wrap">
+        <h2 class="rv">Video</h2>
+        <p class="sub rv">
+          Sama seperti foto: klik kotak kosong untuk memilih video, atau isi
+          <code>src</code> dengan video/1.mp4.
+        </p>
+        <div class="vids">
+          <div class="slot rv l">
+            <video src="video/1.mp4" controls preload="metadata"></video>
+            <div class="ph"><b>🎬</b>Tempel video 1<br />video/1.mp4</div>
+          </div>
+          <div class="slot rv r">
+            <video src="video/2.mp4" controls preload="metadata"></video>
+            <div class="ph"><b>🎬</b>Tempel video 2<br />video/2.mp4</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tim">
+      <div class="wrap">
+        <h2 class="rv">Tim kami</h2>
+        <p class="sub rv">
+          Tempel foto anggota kelompok di <code>foto/tim1.jpg</code> dan
+          seterusnya, lalu ganti nama dan perannya.
+        </p>
+        <div class="team">
+          <div class="member rv">
+            <div class="slot round">
+              <img src="foto/tim1.jpg" alt="Anggota 1" />
+              <div class="ph"><b>🙂</b>tim1.jpg</div>
+            </div>
+            <h3>Nama Anggota 1</h3>
+            <p>Ketua · NIM 0000001</p>
+          </div>
+          <div class="member rv">
+            <div class="slot round">
+              <img src="foto/tim2.jpg" alt="Anggota 2" />
+              <div class="ph"><b>🙂</b>tim2.jpg</div>
+            </div>
+            <h3>Nama Anggota 2</h3>
+            <p>Desain UI · NIM 0000002</p>
+          </div>
+          <div class="member rv">
+            <div class="slot round">
+              <img src="foto/tim3.jpg" alt="Anggota 3" />
+              <div class="ph"><b>🙂</b>tim3.jpg</div>
+            </div>
+            <h3>Nama Anggota 3</h3>
+            <p>Programmer · NIM 0000003</p>
+          </div>
+          <div class="member rv">
+            <div class="slot round">
+              <img src="foto/tim4.jpg" alt="Anggota 4" />
+              <div class="ph"><b>🙂</b>tim4.jpg</div>
+            </div>
+            <h3>Nama Anggota 4</h3>
+            <p>Konten · NIM 0000004</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2 class="rv">Pertanyaan umum</h2>
+        <p class="sub rv">Klik pertanyaan untuk membuka jawabannya.</p>
+        <div class="faq rv" id="faqlist"></div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="wrap">
+        <div class="cta rv">
+          <span class="fl f1">💻</span><span class="fl f2">📊</span
+          ><span class="fl f3">🚀</span><span class="fl f4">🎓</span
+          ><span class="fl f5">💡</span>
+          <h2>Yuk, gabung dan berkarya bareng Sistem Informasi!</h2>
+          <p>
+            Pendaftaran mahasiswa baru segera dibuka. Siapkan dirimu jadi bagian
+            dari generasi digital.
+          </p>
+          <div class="count" id="count" data-date="2027-01-31T00:00:00">
+            <div><b id="cd-d">00</b><span>Hari</span></div>
+            <div><b id="cd-h">00</b><span>Jam</span></div>
+            <div><b id="cd-m">00</b><span>Menit</span></div>
+            <div><b id="cd-s">00</b><span>Detik</span></div>
+          </div>
+          <div class="btns center">
+            <a href="#form" class="btn">Hubungi kami</a>
+            <a href="#galeri" class="btn ghost">Lihat galeri</a>
+          </div>
+        </div>
+
+        <div class="contact-grid" id="form">
+          <div class="info">
+            <h3 class="rv l">Informasi kontak</h3>
+            <div class="ci rv l">
+              <span>✉️</span>
+              <div>
+                <b>Email</b>
+                <p>prodi.si@kampus.ac.id</p>
+              </div>
+            </div>
+            <div class="ci rv l">
+              <span>📍</span>
+              <div>
+                <b>Lokasi</b>
+                <p>Gedung Fakultas Teknologi Informasi, Lantai 2</p>
+              </div>
+            </div>
+            <div class="ci rv l">
+              <span>🕒</span>
+              <div>
+                <b>Jam layanan</b>
+                <p>Senin sampai Jumat, 08.00 sampai 16.00</p>
+              </div>
+            </div>
+            <div class="social rv l">
+              <a href="#" aria-label="Instagram">IG</a
+              ><a href="#" aria-label="YouTube">YT</a
+              ><a href="#" aria-label="TikTok">TT</a
+              ><a href="#" aria-label="LinkedIn">IN</a>
+            </div>
+          </div>
+          <form class="form rv r" id="cform" novalidate>
+            <h3>Kirim pesan</h3>
+            <label class="fld"
+              ><input type="text" id="fn" placeholder=" " required /><span
+                >Nama lengkap</span
+              ><small>Isi nama kamu</small></label
+            >
+            <label class="fld"
+              ><input type="email" id="fe" placeholder=" " required /><span
+                >Email</span
+              ><small>Format email belum benar</small></label
+            >
+            <label class="fld">
+              <textarea id="fm" rows="4" placeholder=" " required></textarea
+              ><span>Pesan</span
+              ><small>Tulis pesan minimal 10 huruf</small></label
+            >
+            <button type="submit" class="btn p full">Kirim pesan</button>
+            <p class="ok" id="ok">
+              ✅ Terima kasih! Pesanmu siap dikirim lewat aplikasi email.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Prodi Sistem Informasi · Dibuat dengan HTML, CSS, dan JavaScript
+    </footer>
+    <button id="top" aria-label="Kembali ke atas">↑</button>
+    <div id="lb"><img alt="" /></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
