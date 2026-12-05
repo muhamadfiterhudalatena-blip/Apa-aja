@@ -1,0 +1,2162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistem Informasi — Content Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ===================== VARIABEL & RESET ===================== */
+      :root {
+        --bg: #f4f6fc;
+        --card: #fff;
+        --ink: #0f1a2e;
+        --mute: #5b6679;
+        --blue: #3a5bff;
+        --mint: #12c7a0;
+        --pink: #ff5c8a;
+        --line: #e1e6f2;
+        --r: 22px;
+      }
+      body.dark {
+        --bg: #0b1020;
+        --card: #141b30;
+        --ink: #eef1fa;
+        --mute: #9aa6bf;
+        --line: #243050;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      /* Bootstrap memberi margin pada p/h1-h6/ul, kita nolkan lagi */
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      ul {
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 68px;
+      }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        overflow-x: hidden;
+        transition:
+          background 0.4s,
+          color 0.4s;
+      }
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family: "Sora", system-ui, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: auto;
+        padding: 0 22px;
+      }
+      section {
+        padding: 90px 0;
+        position: relative;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        margin-bottom: 14px;
+      }
+      .sub {
+        color: var(--mute);
+        max-width: 560px;
+        margin-bottom: 42px;
+      }
+      #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        width: 0;
+        background: linear-gradient(
+          90deg,
+          var(--blue),
+          var(--mint),
+          var(--pink)
+        );
+        z-index: 2000;
+      }
+      #glow {
+        position: fixed;
+        width: 360px;
+        height: 360px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(58, 91, 255, 0.18),
+          transparent 65%
+        );
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+      }
+
+      /* ===================== NAVBAR (BOOTSTRAP) ===================== */
+      .navbar-si {
+        --bs-navbar-color: var(--mute);
+        --bs-navbar-hover-color: var(--ink);
+        --bs-navbar-active-color: var(--ink);
+        --bs-navbar-brand-color: var(--ink);
+        --bs-navbar-brand-hover-color: var(--ink);
+        --bs-navbar-nav-link-padding-x: 0.6rem;
+        min-height: 68px;
+        padding: 0;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 78%, transparent);
+        border-bottom: 1px solid var(--line);
+        transition: background 0.4s;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 1.2rem;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .logo i {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--blue), var(--mint));
+        display: inline-block;
+        animation: spin 8s linear infinite;
+      }
+      .navbar-si .nav-link {
+        font-weight: 500;
+        position: relative;
+        transition: color 0.3s;
+      }
+      .navbar-si .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0.6rem;
+        bottom: 2px;
+        height: 2px;
+        width: 0;
+        background: var(--blue);
+        transition: width 0.3s;
+      }
+      .navbar-si .nav-link:hover::after,
+      .navbar-si .nav-link.active::after {
+        width: calc(100% - 1.2rem);
+      }
+      #theme {
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.1rem;
+        transition: transform 0.4s;
+      }
+      #theme:hover {
+        transform: rotate(180deg);
+      }
+      .navbar-toggler {
+        border-color: var(--line);
+      }
+      .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(58, 91, 255, 0.25);
+      }
+      body.dark .navbar-toggler-icon {
+        filter: invert(1);
+      }
+      @media (max-width: 991.98px) {
+        .navbar-si .navbar-collapse {
+          background: var(--bg);
+          padding: 12px 0 18px;
+          border-top: 1px solid var(--line);
+        }
+        .navbar-si .nav-link::after {
+          display: none;
+        }
+      }
+
+      /* ===================== HERO ===================== */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 110px;
+        overflow: hidden;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.5;
+        animation: float 12s ease-in-out infinite;
+      }
+      .b1 {
+        width: 380px;
+        height: 380px;
+        background: var(--blue);
+        top: 8%;
+        left: -6%;
+      }
+      .b2 {
+        width: 320px;
+        height: 320px;
+        background: var(--mint);
+        bottom: 2%;
+        right: 4%;
+        animation-delay: -4s;
+      }
+      .b3 {
+        width: 240px;
+        height: 240px;
+        background: var(--pink);
+        top: 30%;
+        right: 30%;
+        animation-delay: -8s;
+        opacity: 0.3;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 50px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+      .tag {
+        display: inline-block;
+        padding: 7px 16px;
+        border-radius: 99px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        font-size: 0.88rem;
+        margin-bottom: 22px;
+        animation: drop 0.9s both;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 6vw, 4.3rem);
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+      h1 span.g {
+        background: linear-gradient(
+          100deg,
+          var(--blue),
+          var(--mint),
+          var(--pink),
+          var(--blue)
+        );
+        background-size: 300%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: flow 6s linear infinite;
+      }
+      .caret::after {
+        content: "|";
+        animation: blink 1s infinite;
+        color: var(--blue);
+      }
+      .hero-grid p {
+        color: var(--mute);
+        font-size: 1.1rem;
+        max-width: 500px;
+        margin-bottom: 30px;
+      }
+      .btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .tbl {
+        display: inline-block;
+        text-align: center;
+        padding: 14px 28px;
+        border-radius: 99px;
+        font-weight: 600;
+        border: 2px solid var(--blue);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        font-family: inherit;
+        font-size: 1rem;
+      }
+      .tbl.p {
+        background: var(--blue);
+        color: #fff;
+      }
+      .tbl.o {
+        background: transparent;
+        color: var(--ink);
+      }
+      .tbl:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(58, 91, 255, 0.35);
+      }
+      .tbl::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -80%;
+        width: 50%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.35);
+        transform: skewX(-25deg);
+        transition: left 0.6s;
+      }
+      .tbl:hover::before {
+        left: 140%;
+      }
+      .mock {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 20px;
+        box-shadow: 0 40px 80px rgba(20, 40, 120, 0.18);
+        transform: perspective(900px) rotateY(-8deg) rotateX(4deg);
+        transition: transform 0.2s;
+        animation: rise 1.2s 0.3s both;
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .dots i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--pink);
+      }
+      .dots i:nth-child(2) {
+        background: #ffc542;
+      }
+      .dots i:nth-child(3) {
+        background: var(--mint);
+      }
+      .mrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        background: var(--bg);
+        animation: slide 1s both;
+      }
+      .mrow:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .mrow:nth-child(4) {
+        animation-delay: 0.9s;
+      }
+      .mrow:nth-child(5) {
+        animation-delay: 1.2s;
+      }
+      .mrow b {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--blue), var(--mint));
+      }
+      .mrow div {
+        flex: 1;
+        height: 9px;
+        border-radius: 9px;
+        background: var(--line);
+        position: relative;
+        overflow: hidden;
+      }
+      .mrow div::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(58, 91, 255, 0.4),
+          transparent
+        );
+        animation: shine 2s infinite;
+      }
+      .mrow em {
+        font-style: normal;
+        font-size: 0.75rem;
+        color: var(--mint);
+        font-weight: 600;
+      }
+
+      /* ===================== MARQUEE ===================== */
+      .marq {
+        overflow: hidden;
+        border-block: 1px solid var(--line);
+        padding: 18px 0;
+        background: var(--card);
+      }
+      .marq div {
+        display: flex;
+        gap: 50px;
+        width: max-content;
+        animation: scroll 22s linear infinite;
+        font-family: "Sora";
+        font-weight: 600;
+        color: var(--mute);
+      }
+      .marq:hover div {
+        animation-play-state: paused;
+      }
+
+      /* ===================== KARTU ===================== */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 22px;
+      }
+      .kartu {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 28px;
+        transition:
+          transform 0.35s,
+          box-shadow 0.35s,
+          border-color 0.35s;
+      }
+      .kartu:hover {
+        transform: translateY(-10px) rotate(-0.6deg);
+        box-shadow: 0 24px 50px rgba(58, 91, 255, 0.16);
+        border-color: var(--blue);
+      }
+      .ic {
+        font-size: 2rem;
+        width: 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: var(--bg);
+        margin-bottom: 16px;
+        transition: transform 0.4s;
+      }
+      .kartu:hover .ic {
+        transform: scale(1.2) rotate(10deg);
+      }
+      .kartu h3 {
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+      }
+      .kartu p {
+        color: var(--mute);
+        font-size: 0.95rem;
+      }
+
+      /* ===================== STATISTIK ===================== */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+        text-align: center;
+      }
+      .stats b {
+        display: block;
+        font-family: "Sora";
+        font-size: 3rem;
+        background: linear-gradient(135deg, var(--blue), var(--mint));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .stats span {
+        color: var(--mute);
+      }
+
+      /* ===================== ALUR ===================== */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 22px;
+        counter-reset: s;
+      }
+      .step {
+        counter-increment: s;
+        padding: 26px;
+        border-left: 3px solid var(--line);
+        position: relative;
+        transition:
+          border-color 0.4s,
+          background 0.4s;
+        border-radius: 0 var(--r) var(--r) 0;
+      }
+      .step::before {
+        content: counter(s);
+        font-family: "Sora";
+        font-weight: 800;
+        font-size: 2.4rem;
+        color: var(--blue);
+        opacity: 0.35;
+        display: block;
+      }
+      .step:hover {
+        border-color: var(--mint);
+        background: var(--card);
+      }
+
+      /* ===================== SLOT FOTO / VIDEO ===================== */
+      .gal {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 190px;
+        gap: 16px;
+      }
+      .slot {
+        position: relative;
+        border-radius: var(--r);
+        overflow: hidden;
+        background: var(--card);
+        border: 2px dashed var(--line);
+        cursor: pointer;
+        transition:
+          transform 0.4s,
+          box-shadow 0.4s;
+      }
+      .slot:hover {
+        transform: scale(1.03);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+        z-index: 2;
+      }
+      .slot.big {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .slot.wide {
+        grid-column: span 2;
+      }
+      .slot img,
+      .slot video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s;
+      }
+      .slot:hover img {
+        transform: scale(1.12);
+      }
+      .slot .ph {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 6px;
+        color: var(--mute);
+        font-size: 0.85rem;
+        padding: 10px;
+        background: repeating-linear-gradient(
+          45deg,
+          transparent 0 14px,
+          rgba(58, 91, 255, 0.05) 14px 28px
+        );
+      }
+      .slot .ph b {
+        font-size: 2rem;
+        animation: bob 2s ease-in-out infinite;
+      }
+      .slot.empty .ph {
+        display: flex;
+      }
+      .slot.empty img,
+      .slot.empty video {
+        display: none;
+      }
+      .cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 30px 14px 12px;
+        color: #fff;
+        font-weight: 600;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+        transform: translateY(100%);
+        transition: transform 0.4s;
+        pointer-events: none;
+      }
+      .slot:not(.empty):hover .cap {
+        transform: none;
+      }
+      .vids {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 22px;
+      }
+      .vids .slot {
+        aspect-ratio: 16/9;
+        cursor: default;
+      }
+      .vids .slot.empty {
+        cursor: pointer;
+      }
+
+      /* lightbox */
+      #lb {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 8, 20, 0.9);
+        display: none;
+        place-items: center;
+        z-index: 3000;
+        cursor: zoom-out;
+      }
+      #lb.on {
+        display: grid;
+        animation: fade 0.3s;
+      }
+      #lb img {
+        max-width: 90vw;
+        max-height: 88vh;
+        border-radius: 16px;
+        animation: pop 0.4s;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--mute);
+        padding: 34px 0;
+        font-size: 0.9rem;
+      }
+
+      /* ===================== REVEAL ===================== */
+      .rv {
+        opacity: 0;
+        transform: translateY(50px) scale(0.97);
+        transition:
+          opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .rv.l {
+        transform: translateX(-60px);
+      }
+      .rv.r {
+        transform: translateX(60px);
+      }
+      .rv.l.in,
+      .rv.r.in {
+        transform: none;
+      }
+
+      /* ===================== TENTANG PRODI ===================== */
+      .about {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+        margin-bottom: 46px;
+      }
+      .pill {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.4s;
+      }
+      .pill::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 4px;
+        width: 0;
+        background: linear-gradient(90deg, var(--blue), var(--mint));
+        transition: width 0.5s;
+      }
+      .pill:hover {
+        transform: translateY(-6px);
+      }
+      .pill:hover::before {
+        width: 100%;
+      }
+      .pill b {
+        font-size: 1.8rem;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .pill p {
+        color: var(--mute);
+        font-size: 0.95rem;
+      }
+
+      /* ===================== KURIKULUM ===================== */
+      .tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .tabs button {
+        padding: 11px 22px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font:
+          600 0.95rem "DM Sans",
+          sans-serif;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .tabs button:hover {
+        border-color: var(--blue);
+      }
+      .tabs button.on {
+        background: var(--blue);
+        color: #fff;
+        border-color: var(--blue);
+        transform: scale(1.06);
+      }
+      .tabbody {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+      }
+      .mk {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        font-weight: 500;
+        animation: pop 0.5s both;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .mk:hover {
+        transform: translateX(8px);
+        border-color: var(--mint);
+      }
+
+      /* ===================== TEKNOLOGI ===================== */
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .chips span {
+        padding: 10px 20px;
+        border-radius: 99px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        font-weight: 600;
+        animation: bob 3s ease-in-out infinite;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+      .chips span:hover {
+        background: var(--blue);
+        color: #fff;
+      }
+
+      /* ===================== TIM ===================== */
+      .team {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 26px;
+        text-align: center;
+      }
+      .member h3 {
+        margin-top: 16px;
+        font-size: 1.05rem;
+      }
+      .member p {
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      .slot.round {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        margin: auto;
+        max-width: 190px;
+        border-width: 3px;
+      }
+      .slot.round .cap {
+        display: none;
+      }
+      .member:hover .slot.round {
+        box-shadow:
+          0 0 0 6px rgba(58, 91, 255, 0.25),
+          0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      /* ===================== FAQ ===================== */
+      .faq {
+        max-width: 760px;
+      }
+      .fq {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        transition: border-color 0.3s;
+      }
+      .fq.open {
+        border-color: var(--blue);
+      }
+      .fq button {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 22px;
+        background: none;
+        border: 0;
+        color: var(--ink);
+        font:
+          600 1rem "Sora",
+          sans-serif;
+        text-align: left;
+        cursor: pointer;
+      }
+      .fq i {
+        font-style: normal;
+        font-size: 1.5rem;
+        color: var(--blue);
+        transition: transform 0.3s;
+      }
+      .fq.open i {
+        transform: rotate(180deg);
+      }
+      .fa {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.45s ease;
+      }
+      .fa p {
+        padding: 0 22px 20px;
+        color: var(--mute);
+      }
+
+      /* ===================== CTA ===================== */
+      .cta {
+        background: linear-gradient(120deg, #3a5bff, #6a3aff, #ff5c8a, #3a5bff);
+        background-size: 300% 300%;
+        animation: bgmove 10s ease infinite;
+        color: #fff;
+        border-radius: 34px;
+        padding: 70px 26px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 60px;
+      }
+      .cta h2 {
+        max-width: 640px;
+        margin: 0 auto 12px;
+        position: relative;
+        z-index: 2;
+      }
+      .cta p {
+        opacity: 0.9;
+        margin: 0 auto 28px;
+        max-width: 500px;
+        position: relative;
+        z-index: 2;
+      }
+      .cta .tbl {
+        background: #fff;
+        color: var(--blue);
+        border-color: #fff;
+        position: relative;
+        z-index: 2;
+      }
+      .cta .tbl.ghost {
+        background: transparent;
+        color: #fff;
+      }
+      .btns.center {
+        justify-content: center;
+      }
+      .fl {
+        position: absolute;
+        font-size: 2.2rem;
+        opacity: 0.55;
+        animation: float 7s ease-in-out infinite;
+        z-index: 1;
+      }
+      .f1 {
+        top: 12%;
+        left: 6%;
+      }
+      .f2 {
+        top: 60%;
+        left: 12%;
+        animation-delay: -2s;
+      }
+      .f3 {
+        top: 16%;
+        right: 8%;
+        animation-delay: -4s;
+      }
+      .f4 {
+        bottom: 12%;
+        right: 14%;
+        animation-delay: -1s;
+      }
+      .f5 {
+        top: 42%;
+        right: 3%;
+        animation-delay: -5s;
+      }
+      .count {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 32px;
+        position: relative;
+        z-index: 2;
+        flex-wrap: wrap;
+      }
+      .count div {
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 18px;
+        padding: 14px 18px;
+        min-width: 84px;
+      }
+      .count b {
+        display: block;
+        font-family: "Sora";
+        font-size: 2rem;
+      }
+      .count span {
+        font-size: 0.8rem;
+        opacity: 0.85;
+      }
+      .count b.flip {
+        animation: flip 0.5s;
+      }
+
+      /* ===================== KONTAK ===================== */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 34px;
+        align-items: start;
+      }
+      .info h3,
+      .form h3 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+      }
+      .ci {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        margin-bottom: 14px;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .ci:hover {
+        transform: translateX(10px);
+        border-color: var(--blue);
+      }
+      .ci > span {
+        font-size: 1.6rem;
+        width: 50px;
+        height: 50px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--bg);
+      }
+      .ci p {
+        color: var(--mute);
+        font-size: 0.93rem;
+      }
+      .social {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .social a {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font: 800 0.85rem "Sora";
+        background: var(--card);
+        border: 1px solid var(--line);
+        transition: all 0.35s;
+      }
+      .social a:hover {
+        background: var(--blue);
+        color: #fff;
+        transform: translateY(-6px) rotate(360deg);
+      }
+      .form {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 30px;
+        box-shadow: 0 30px 60px rgba(20, 40, 120, 0.1);
+      }
+      .fld {
+        display: block;
+        position: relative;
+        margin-bottom: 22px;
+      }
+      .fld input,
+      .fld textarea {
+        width: 100%;
+        padding: 18px 16px 8px;
+        border-radius: 14px;
+        border: 2px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        resize: vertical;
+        outline: 0;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .fld input:focus,
+      .fld textarea:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px rgba(58, 91, 255, 0.15);
+      }
+      .fld span {
+        position: absolute;
+        left: 16px;
+        top: 15px;
+        color: var(--mute);
+        pointer-events: none;
+        transition: all 0.25s;
+      }
+      .fld input:focus + span,
+      .fld input:not(:placeholder-shown) + span,
+      .fld textarea:focus + span,
+      .fld textarea:not(:placeholder-shown) + span {
+        top: 4px;
+        font-size: 0.72rem;
+        color: var(--blue);
+      }
+      .fld small {
+        display: none;
+        color: var(--pink);
+        font-size: 0.8rem;
+        margin-top: 4px;
+      }
+      .fld.bad input,
+      .fld.bad textarea {
+        border-color: var(--pink);
+        animation: shake 0.4s;
+      }
+      .fld.bad small {
+        display: block;
+      }
+      .tbl.full {
+        width: 100%;
+      }
+      .ok {
+        display: none;
+        margin-top: 16px;
+        padding: 14px;
+        border-radius: 14px;
+        background: rgba(18, 199, 160, 0.14);
+        color: var(--mint);
+        font-weight: 600;
+        text-align: center;
+      }
+      .ok.show {
+        display: block;
+        animation: pop 0.5s;
+      }
+      .cf {
+        position: fixed;
+        top: -30px;
+        font-size: 1.6rem;
+        z-index: 4000;
+        pointer-events: none;
+        animation: fall 2.4s ease-in forwards;
+      }
+      #top {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--blue);
+        color: #fff;
+        font-size: 1.3rem;
+        cursor: pointer;
+        z-index: 150;
+        opacity: 0;
+        transform: translateY(30px);
+        pointer-events: none;
+        transition: all 0.4s;
+        box-shadow: 0 10px 24px rgba(58, 91, 255, 0.4);
+      }
+      #top.show {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+      #top:hover {
+        transform: translateY(-5px);
+      }
+
+      /* ===================== KEYFRAMES ===================== */
+      @keyframes float {
+        50% {
+          transform: translate(30px, -40px) scale(1.12);
+        }
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes flow {
+        to {
+          background-position: 300%;
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes drop {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: perspective(900px) rotateY(-8deg) translateY(80px);
+        }
+      }
+      @keyframes slide {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+      }
+      @keyframes shine {
+        to {
+          transform: translateX(100%);
+        }
+      }
+      @keyframes scroll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+      }
+      @keyframes bgmove {
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+      @keyframes flip {
+        from {
+          transform: rotateX(90deg);
+          opacity: 0;
+        }
+      }
+      @keyframes shake {
+        25% {
+          transform: translateX(-7px);
+        }
+        75% {
+          transform: translateX(7px);
+        }
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(105vh) rotate(540deg);
+        }
+      }
+
+      /* ===================== RESPONSIVE ===================== */
+      @media (max-width: 860px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .mock {
+          transform: none;
+        }
+        .gal {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .slot.big {
+          grid-column: span 2;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .fl {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bar"></div>
+    <div id="glow"></div>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-si">
+      <div class="container">
+        <a class="navbar-brand logo" href="#hero"><i></i>Sistem Informasi</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="#tentang">Prodi</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#fitur">CMS</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kurikulum">Kurikulum</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#karier">Karier</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#galeri">Galeri</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#tim">Tim</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kontak">Kontak</a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <button id="theme" aria-label="Ganti tema">🌙</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <header id="hero">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="tag">🎓 Ma Kuliah Wajib · Prodi Sistem Informasi</span>
+          <h1>
+            Content Management System ala Mahasiswa
+            <span class="g" id="typed"></span><span class="caret"></span>
+          </h1>
+          <p>
+            Sistem Informasi menggabungkan teknologi, data, dan bisnis. Di mata
+            kuliah CMS, kita belajar mengelola konten website secara mudah,
+            rapi, dan modern.
+          </p>
+          <div class="btns">
+            <a href="#galeri" class="tbl p">Lihat Galeri</a>
+            <a href="#kurikulum" class="tbl o">Lihat Kurikulum</a>
+          </div>
+        </div>
+        <div class="mock" id="mock">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="mrow">
+            <b></b>
+            <div></div>
+            <em>Publish</em>
+          </div>
+          <div class="mrow">
+            <b></b>
+            <div></div>
+            <em>Draft</em>
+          </div>
+          <div class="mrow">
+            <b></b>
+            <div></div>
+            <em>Publish</em>
+          </div>
+          <div class="mrow">
+            <b></b>
+            <div></div>
+            <em>Review</em>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="marq"><div id="mq"></div></div>
+
+    <!-- ===================== TENTANG ===================== -->
+    <section id="tentang">
+      <div class="wrap">
+        <h2 class="rv">Tentang Sistem Informasi</h2>
+        <p class="sub rv">
+          Prodi Sistem Informasi mempelajari cara membangun dan mengelola sistem
+          yang mengolah data menjadi informasi untuk mengambil keputusan, mulai
+          dari aplikasi web, basis data, sampai analisis bisnis.
+        </p>
+        <div class="about rv">
+          <div class="pill">
+            <b>💡</b>
+            <h3>Visi</h3>
+            <p>
+              Melahirkan lulusan yang paham teknologi sekaligus kebutuhan
+              bisnis.
+            </p>
+          </div>
+          <div class="pill">
+            <b>🧭</b>
+            <h3>Fokus belajar</h3>
+            <p>
+              Pemrograman web, basis data, analisis sistem, dan manajemen proyek
+              TI.
+            </p>
+          </div>
+          <div class="pill">
+            <b>🤝</b>
+            <h3>Gaya belajar</h3>
+            <p>
+              Banyak praktik, tugas proyek, dan kerja tim seperti di dunia
+              kerja.
+            </p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="rv">
+            <b data-n="43">0</b><span>Persen website dunia memakai CMS</span>
+          </div>
+          <div class="rv">
+            <b data-n="100">0</b
+            ><span>Persen konten bisa dikelola mandiri</span>
+          </div>
+          <div class="rv">
+            <b data-n="24">0</b><span>Jam akses kapan saja</span>
+          </div>
+          <div class="rv">
+            <b data-n="3">0</b><span>Peran: admin, editor, penulis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FITUR ===================== -->
+    <section id="fitur">
+      <div class="wrap">
+        <h2 class="rv">Fitur utama</h2>
+        <p class="sub rv">
+          Hal yang membuat CMS dipakai di kampus, perusahaan, dan media.
+        </p>
+        <div class="grid">
+          <div class="kartu rv">
+            <div class="ic">📝</div>
+            <h3>Editor konten</h3>
+            <p>
+              Tulis artikel dan pengumuman seperti memakai aplikasi dokumen.
+            </p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">🖼️</div>
+            <h3>Manajemen media</h3>
+            <p>
+              Simpan dan atur foto serta video dalam satu perpustakaan media.
+            </p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">👥</div>
+            <h3>Hak akses</h3>
+            <p>Tiap pengguna punya peran dan batas wewenang yang jelas.</p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">🎨</div>
+            <h3>Tema dan template</h3>
+            <p>Ganti tampilan tanpa mengubah isi konten.</p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">🔍</div>
+            <h3>SEO bawaan</h3>
+            <p>Judul, deskripsi, dan tautan ramah mesin pencari.</p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">🔒</div>
+            <h3>Keamanan</h3>
+            <p>
+              Login, pencadangan, dan riwayat revisi menjaga data tetap aman.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ALUR ===================== -->
+    <section id="alur">
+      <div class="wrap">
+        <h2 class="rv">Cara kerja CMS</h2>
+        <p class="sub rv">Dari ide sampai tayang, alurnya selalu sama.</p>
+        <div class="steps">
+          <div class="step rv l">
+            <h3>Buat konten</h3>
+            <p>Penulis menyusun teks, foto, dan video.</p>
+          </div>
+          <div class="step rv">
+            <h3>Review</h3>
+            <p>Editor memeriksa dan memberi catatan.</p>
+          </div>
+          <div class="step rv">
+            <h3>Terbitkan</h3>
+            <p>Admin menekan tombol publish.</p>
+          </div>
+          <div class="step rv r">
+            <h3>Pantau</h3>
+            <p>Lihat jumlah pembaca dan perbarui bila perlu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KURIKULUM ===================== -->
+    <section id="kurikulum">
+      <div class="wrap">
+        <h2 class="rv">Kurikulum Sistem Informasi</h2>
+        <p class="sub rv">
+          Pilih semester untuk melihat mata kuliah yang dipelajari. Isi bisa
+          kamu sesuaikan dengan kampusmu.
+        </p>
+        <div class="tabs rv" id="tabs"></div>
+        <div class="tabbody rv" id="tabbody"></div>
+      </div>
+    </section>
+
+    <!-- ===================== KARIER ===================== -->
+    <section id="karier">
+      <div class="wrap">
+        <h2 class="rv">Prospek karier</h2>
+        <p class="sub rv">
+          Lulusan Sistem Informasi dibutuhkan di hampir semua industri.
+        </p>
+        <div class="grid">
+          <div class="kartu rv">
+            <div class="ic">💻</div>
+            <h3>Web Developer</h3>
+            <p>Membangun dan merawat website serta aplikasi web.</p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">📊</div>
+            <h3>Data Analyst</h3>
+            <p>Mengolah data menjadi laporan dan wawasan bisnis.</p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">🧩</div>
+            <h3>System Analyst</h3>
+            <p>Menjembatani kebutuhan pengguna dengan tim teknis.</p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">🗂️</div>
+            <h3>Database Admin</h3>
+            <p>Menjaga data tetap aman, cepat, dan tertata.</p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">📱</div>
+            <h3>Product Manager</h3>
+            <p>
+              Mengarahkan pengembangan produk digital dari ide sampai rilis.
+            </p>
+          </div>
+          <div class="kartu rv">
+            <div class="ic">🛡️</div>
+            <h3>IT Consultant</h3>
+            <p>Memberi saran strategi teknologi untuk perusahaan.</p>
+          </div>
+        </div>
+        <h3 class="rv" style="margin: 50px 0 16px">Teknologi yang dipakai</h3>
+        <div class="chips rv" id="chips"></div>
+      </div>
+    </section>
+
+    <!-- ===================== GALERI ===================== -->
+    <section id="galeri">
+      <div class="wrap">
+        <h2 class="rv">Galeri foto</h2>
+        <p class="sub rv">
+          Klik kotak kosong untuk memilih foto, atau isi atribut
+          <code>src</code> di file HTML dengan nama foto kamu.
+        </p>
+        <div class="gal">
+          <div class="slot big rv">
+            <img src="foto/1.jpg" alt="Foto 1" />
+            <div class="ph"><b>📷</b>Tempel foto 1<br />foto/1.jpg</div>
+            <div class="cap">Judul foto 1</div>
+          </div>
+          <div class="slot rv">
+            <img src="foto/2.jpg" alt="Foto 2" />
+            <div class="ph"><b>📷</b>Foto 2</div>
+            <div class="cap">Judul foto 2</div>
+          </div>
+          <div class="slot rv">
+            <img src="foto/3.jpg" alt="Foto 3" />
+            <div class="ph"><b>📷</b>Foto 3</div>
+            <div class="cap">Judul foto 3</div>
+          </div>
+          <div class="slot wide rv">
+            <img src="foto/4.jpg" alt="Foto 4" />
+            <div class="ph"><b>📷</b>Foto 4</div>
+            <div class="cap">Judul foto 4</div>
+          </div>
+          <div class="slot rv">
+            <img src="foto/5.jpg" alt="Foto 5" />
+            <div class="ph"><b>📷</b>Foto 5</div>
+            <div class="cap">Judul foto 5</div>
+          </div>
+          <div class="slot rv">
+            <img src="foto/6.jpg" alt="Foto 6" />
+            <div class="ph"><b>📷</b>Foto 6</div>
+            <div class="cap">Judul foto 6</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIDEO ===================== -->
+    <section id="video">
+      <div class="wrap">
+        <h2 class="rv">Video</h2>
+        <p class="sub rv">
+          Sama seperti foto: klik kotak kosong untuk memilih video, atau isi
+          <code>src</code> dengan video/1.mp4.
+        </p>
+        <div class="vids">
+          <div class="slot rv l">
+            <video src="video/1.mp4" controls preload="metadata"></video>
+            <div class="ph"><b>🎬</b>Tempel video 1<br />video/1.mp4</div>
+          </div>
+          <div class="slot rv r">
+            <video src="video/2.mp4" controls preload="metadata"></video>
+            <div class="ph"><b>🎬</b>Tempel video 2<br />video/2.mp4</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TIM ===================== -->
+    <section id="tim">
+      <div class="wrap">
+        <h2 class="rv">Tim kami</h2>
+        <p class="sub rv">
+          Tempel foto anggota kelompok di <code>foto/tim1.jpg</code> dan
+          seterusnya, lalu ganti nama dan perannya.
+        </p>
+        <div class="team">
+          <div class="member rv">
+            <div class="slot round">
+              <img src="foto/tim1.jpg" alt="Anggota 1" />
+              <div class="ph"><b>🙂</b>tim1.jpg</div>
+            </div>
+            <h3>Nama Anggota 1</h3>
+            <p>Ketua · NIM 0000001</p>
+          </div>
+          <div class="member rv">
+            <div class="slot round">
+              <img src="foto/tim2.jpg" alt="Anggota 2" />
+              <div class="ph"><b>🙂</b>tim2.jpg</div>
+            </div>
+            <h3>Nama Anggota 2</h3>
+            <p>Desain UI · NIM 0000002</p>
+          </div>
+          <div class="member rv">
+            <div class="slot round">
+              <img src="foto/tim3.jpg" alt="Anggota 3" />
+              <div class="ph"><b>🙂</b>tim3.jpg</div>
+            </div>
+            <h3>Nama Anggota 3</h3>
+            <p>Programmer · NIM 0000003</p>
+          </div>
+          <div class="member rv">
+            <div class="slot round">
+              <img src="foto/tim4.jpg" alt="Anggota 4" />
+              <div class="ph"><b>🙂</b>tim4.jpg</div>
+            </div>
+            <h3>Nama Anggota 4</h3>
+            <p>Konten · NIM 0000004</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq">
+      <div class="wrap">
+        <h2 class="rv">Pertanyaan umum</h2>
+        <p class="sub rv">Klik pertanyaan untuk membuka jawabannya.</p>
+        <div class="faq rv" id="faqlist"></div>
+      </div>
+    </section>
+
+    <!-- ===================== KONTAK ===================== -->
+    <section id="kontak">
+      <div class="wrap">
+        <div class="cta rv">
+          <span class="fl f1">💻</span><span class="fl f2">📊</span
+          ><span class="fl f3">🚀</span><span class="fl f4">🎓</span
+          ><span class="fl f5">💡</span>
+          <h2>Yuk, gabung dan berkarya bareng Sistem Informasi!</h2>
+          <p>
+            Pendaftaran mahasiswa baru segera dibuka. Siapkan dirimu jadi bagian
+            dari generasi digital.
+          </p>
+          <div class="count" id="count" data-date="2027-01-31T00:00:00">
+            <div><b id="cd-d">00</b><span>Hari</span></div>
+            <div><b id="cd-h">00</b><span>Jam</span></div>
+            <div><b id="cd-m">00</b><span>Menit</span></div>
+            <div><b id="cd-s">00</b><span>Detik</span></div>
+          </div>
+          <div class="btns center">
+            <a href="#form" class="tbl">Hubungi kami</a>
+            <a href="#galeri" class="tbl ghost">Lihat galeri</a>
+          </div>
+        </div>
+
+        <div class="contact-grid" id="form">
+          <div class="info">
+            <h3 class="rv l">Informasi kontak</h3>
+            <div class="ci rv l">
+              <span>✉️</span>
+              <div>
+                <b>Email</b>
+                <p>prodi.si@kampus.ac.id</p>
+              </div>
+            </div>
+            <div class="ci rv l">
+              <span>📍</span>
+              <div>
+                <b>Lokasi</b>
+                <p>Gedung Fakultas Teknologi Informasi, Lantai 2</p>
+              </div>
+            </div>
+            <div class="ci rv l">
+              <span>🕒</span>
+              <div>
+                <b>Jam layanan</b>
+                <p>Senin sampai Jumat, 08.00 sampai 16.00</p>
+              </div>
+            </div>
+            <div class="social rv l">
+              <a href="#" aria-label="Instagram">IG</a
+              ><a href="#" aria-label="YouTube">YT</a
+              ><a href="#" aria-label="TikTok">TT</a
+              ><a href="#" aria-label="LinkedIn">IN</a>
+            </div>
+          </div>
+          <form class="form rv r" id="cform" novalidate>
+            <h3>Kirim pesan</h3>
+            <label class="fld"
+              ><input type="text" id="fn" placeholder=" " required /><span
+                >Nama lengkap</span
+              ><small>Isi nama kamu</small></label
+            >
+            <label class="fld"
+              ><input type="email" id="fe" placeholder=" " required /><span
+                >Email</span
+              ><small>Format email belum benar</small></label
+            >
+            <label class="fld">
+              <textarea id="fm" rows="4" placeholder=" " required></textarea
+              ><span>Pesan</span
+              ><small>Tulis pesan minimal 10 huruf</small></label
+            >
+            <button type="submit" class="tbl p full">Kirim pesan</button>
+            <p class="ok" id="ok">
+              ✅ Terima kasih! Pesanmu siap dikirim lewat aplikasi email.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Prodi Sistem Informasi · Dibuat dengan HTML, CSS, JavaScript, dan
+      Bootstrap
+    </footer>
+    <button id="top" aria-label="Kembali ke atas">↑</button>
+    <div id="lb"><img alt="" /></div>
+
+    <!-- Bootstrap JS dulu, baru script sendiri -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // 1. Teks mengetik
+      const words = [
+        "Sistem Informasi",
+        "Era Digital",
+        "Dunia Kerja",
+        "Masa Depan",
+      ];
+      const typed = document.getElementById("typed");
+      let w = 0,
+        c = 0,
+        del = false;
+      (function type() {
+        const cur = words[w];
+        typed.textContent = cur.slice(0, c);
+        if (!del && c === cur.length) {
+          del = true;
+          return setTimeout(type, 1400);
+        }
+        if (del && c === 0) {
+          del = false;
+          w = (w + 1) % words.length;
+        }
+        c += del ? -1 : 1;
+        setTimeout(type, del ? 45 : 90);
+      })();
+
+      // 2. Marquee
+      const mq = document.getElementById("mq");
+      const items = [
+        "Artikel",
+        "Foto",
+        "Video",
+        "Pengguna",
+        "Template",
+        "Plugin",
+        "SEO",
+        "Backup",
+      ];
+      mq.innerHTML = [...items, ...items, ...items, ...items]
+        .map((t) => "<span>◆ " + t + "</span>")
+        .join("");
+
+      // 3. Scroll: progress bar, reveal, navbar aktif
+      const bar = document.getElementById("bar");
+      addEventListener("scroll", () => {
+        const h = document.documentElement;
+        bar.style.width =
+          (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
+        document
+          .querySelectorAll(".blob")
+          .forEach(
+            (b, i) => (b.style.marginTop = scrollY * (0.08 + i * 0.04) + "px"),
+          );
+      });
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".rv").forEach((el, i) => {
+        el.style.transitionDelay = (i % 4) * 90 + "ms";
+        io.observe(el);
+      });
+
+      // 4. Hitung angka
+      const co = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target,
+              n = +el.dataset.n;
+            let v = 0;
+            const t = setInterval(() => {
+              v += Math.ceil(n / 40);
+              if (v >= n) {
+                v = n;
+                clearInterval(t);
+              }
+              el.textContent = v;
+            }, 35);
+            co.unobserve(el);
+          }),
+        { threshold: 0.6 },
+      );
+      document.querySelectorAll("[data-n]").forEach((el) => co.observe(el));
+
+      // Navbar aktif saat scroll (Bootstrap pakai class "active")
+      const links = document.querySelectorAll("#menu .nav-link");
+      const so = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting)
+              links.forEach((a) =>
+                a.classList.toggle(
+                  "active",
+                  a.getAttribute("href") === "#" + e.target.id,
+                ),
+              );
+          }),
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      document.querySelectorAll("section").forEach((s) => so.observe(s));
+
+      // 5. Cahaya kursor + efek miring pada mock dashboard
+      const glow = document.getElementById("glow");
+      addEventListener("mousemove", (e) => {
+        glow.style.left = e.clientX + "px";
+        glow.style.top = e.clientY + "px";
+      });
+      const mock = document.getElementById("mock");
+      mock.addEventListener("mousemove", (e) => {
+        const r = mock.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5,
+          y = (e.clientY - r.top) / r.height - 0.5;
+        mock.style.transform =
+          "perspective(900px) rotateY(" +
+          x * 16 +
+          "deg) rotateX(" +
+          -y * 16 +
+          "deg)";
+      });
+      mock.addEventListener("mouseleave", () => (mock.style.transform = ""));
+
+      // 6. Tema gelap + tutup menu mobile setelah klik link
+      const th = document.getElementById("theme");
+      th.onclick = () => {
+        document.body.classList.toggle("dark");
+        th.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+      };
+      const menuEl = document.getElementById("menu");
+      links.forEach((a) =>
+        a.addEventListener("click", () => {
+          const inst = bootstrap.Collapse.getInstance(menuEl);
+          if (inst) inst.hide();
+        }),
+      );
+
+      // 7. Slot foto/video: kosong -> tampil placeholder, klik -> pilih file
+      document.querySelectorAll(".slot").forEach((slot) => {
+        const media = slot.querySelector("img,video");
+        const isVid = media.tagName === "VIDEO";
+        const empty = () => slot.classList.add("empty");
+        media.addEventListener("error", empty);
+        if (isVid) {
+          media.addEventListener("loadeddata", () =>
+            slot.classList.remove("empty"),
+          );
+        } else {
+          media.addEventListener("load", () => slot.classList.remove("empty"));
+        }
+        if (!media.getAttribute("src")) empty();
+        slot.addEventListener("click", () => {
+          if (slot.classList.contains("empty")) {
+            const inp = document.createElement("input");
+            inp.type = "file";
+            inp.accept = isVid ? "video/*" : "image/*";
+            inp.onchange = () => {
+              if (inp.files[0]) {
+                media.src = URL.createObjectURL(inp.files[0]);
+                slot.classList.remove("empty");
+                slot.style.borderStyle = "solid";
+              }
+            };
+            inp.click();
+          } else if (!isVid) {
+            const lb = document.getElementById("lb");
+            lb.querySelector("img").src = media.src;
+            lb.classList.add("on");
+          }
+        });
+      });
+      document.getElementById("lb").onclick = (e) =>
+        e.currentTarget.classList.remove("on");
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape")
+          document.getElementById("lb").classList.remove("on");
+      });
+
+      // 8. Kurikulum (tab semester)
+      const kur = {
+        "Sem 1-2": [
+          "Algoritma dan Pemrograman",
+          "Pengantar Sistem Informasi",
+          "Matematika Diskrit",
+          "Basis Data Dasar",
+        ],
+        "Sem 3-4": [
+          "Pemrograman Web",
+          "Analisis dan Perancangan Sistem",
+          "Struktur Data",
+          "Jaringan Komputer",
+        ],
+        "Sem 5-6": [
+          "Content Management System (Wajib)",
+          "Rekayasa Perangkat Lunak",
+          "Business Intelligence",
+          "Keamanan Informasi",
+        ],
+        "Sem 7-8": [
+          "Manajemen Proyek TI",
+          "Magang Industri",
+          "Seminar Proposal",
+          "Skripsi",
+        ],
+      };
+      const tabs = document.getElementById("tabs"),
+        tb = document.getElementById("tabbody");
+      function showTab(k) {
+        tabs
+          .querySelectorAll("button")
+          .forEach((b) => b.classList.toggle("on", b.textContent === k));
+        tb.innerHTML = kur[k]
+          .map(
+            (m, i) =>
+              '<div class="mk" style="animation-delay:' +
+              i * 90 +
+              'ms">' +
+              (m.includes("CMS") || m.includes("Content") ? "⭐ " : "📘 ") +
+              m +
+              "</div>",
+          )
+          .join("");
+      }
+      Object.keys(kur).forEach((k) => {
+        const b = document.createElement("button");
+        b.textContent = k;
+        b.onclick = () => showTab(k);
+        tabs.appendChild(b);
+      });
+      showTab("Sem 5-6");
+
+      // 9. Teknologi
+      const tech = [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "PHP",
+        "MySQL",
+        "WordPress",
+        "Laravel",
+        "Figma",
+        "Git",
+        "Python",
+        "Excel",
+        "Power BI",
+      ];
+      document.getElementById("chips").innerHTML = tech
+        .map(
+          (t, i) =>
+            '<span style="animation-delay:' + i * 0.15 + 's">' + t + "</span>",
+        )
+        .join("");
+
+      // 10. FAQ accordion
+      const faqs = [
+        [
+          "Apa bedanya Sistem Informasi dengan Informatika?",
+          "Informatika lebih fokus ke pemrograman dan komputasi, sedangkan Sistem Informasi menggabungkan teknologi dengan kebutuhan bisnis dan pengelolaan data.",
+        ],
+        [
+          "Apakah harus jago coding?",
+          "Tidak harus di awal. Kamu akan belajar pelan-pelan dari dasar sampai bisa membuat aplikasi sendiri.",
+        ],
+        [
+          "Kenapa CMS jadi mata kuliah wajib?",
+          "Hampir semua organisasi punya website, dan CMS membuat konten bisa dikelola tanpa harus selalu memanggil programmer.",
+        ],
+        [
+          "Apa contoh CMS yang populer?",
+          "WordPress, Joomla, Drupal, dan Strapi.",
+        ],
+      ];
+      const fl = document.getElementById("faqlist");
+      faqs.forEach(([q, a]) => {
+        const d = document.createElement("div");
+        d.className = "fq";
+        d.innerHTML =
+          "<button>" +
+          q +
+          '<i>+</i></button><div class="fa"><p>' +
+          a +
+          "</p></div>";
+        d.querySelector("button").onclick = () => {
+          const open = d.classList.toggle("open");
+          d.querySelector(".fa").style.maxHeight = open
+            ? d.querySelector(".fa").scrollHeight + "px"
+            : 0;
+          d.querySelector("i").textContent = open ? "−" : "+";
+        };
+        fl.appendChild(d);
+      });
+
+      // 11. Hitung mundur pendaftaran (ubah tanggal di atribut data-date pada #count)
+      const target = new Date(
+        document.getElementById("count").dataset.date,
+      ).getTime();
+      const cdEls = { d: "cd-d", h: "cd-h", m: "cd-m", s: "cd-s" };
+      function setCd(id, val) {
+        const el = document.getElementById(id),
+          t = String(val).padStart(2, "0");
+        if (el.textContent !== t) {
+          el.textContent = t;
+          el.classList.remove("flip");
+          void el.offsetWidth;
+          el.classList.add("flip");
+        }
+      }
+      function tickCd() {
+        let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        setCd(cdEls.d, Math.floor(s / 86400));
+        setCd(cdEls.h, Math.floor((s % 86400) / 3600));
+        setCd(cdEls.m, Math.floor((s % 3600) / 60));
+        setCd(cdEls.s, s % 60);
+      }
+      tickCd();
+      setInterval(tickCd, 1000);
+
+      // 12. Formulir kontak: validasi, confetti, lalu buka aplikasi email
+      const form = document.getElementById("cform");
+      const rules = {
+        fn: (v) => v.trim().length > 1,
+        fe: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+        fm: (v) => v.trim().length >= 10,
+      };
+      Object.keys(rules).forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", () =>
+          el.parentElement.classList.toggle(
+            "bad",
+            !rules[id](el.value) && el.value !== "",
+          ),
+        );
+      });
+      function confetti() {
+        const e = ["🎉", "✨", "🎓", "💙", "🚀", "💡"];
+        for (let i = 0; i < 28; i++) {
+          const s = document.createElement("span");
+          s.className = "cf";
+          s.textContent = e[i % e.length];
+          s.style.left = Math.random() * 100 + "vw";
+          s.style.animationDelay = Math.random() * 0.8 + "s";
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 3500);
+        }
+      }
+      form.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        let ok = true;
+        Object.keys(rules).forEach((id) => {
+          const el = document.getElementById(id),
+            good = rules[id](el.value);
+          el.parentElement.classList.toggle("bad", !good);
+          if (!good) ok = false;
+        });
+        if (!ok) return;
+        document.getElementById("ok").classList.add("show");
+        confetti();
+        const sub = encodeURIComponent(
+          "Pesan dari " + document.getElementById("fn").value,
+        );
+        const body = encodeURIComponent(
+          document.getElementById("fm").value +
+            "\n\nEmail: " +
+            document.getElementById("fe").value,
+        );
+        setTimeout(() => {
+          location.href =
+            "mailto:prodi.si@kampus.ac.id?subject=" + sub + "&body=" + body;
+        }, 1200);
+        form.reset();
+      });
+
+      // 13. Tombol kembali ke atas
+      const topBtn = document.getElementById("top");
+      addEventListener("scroll", () =>
+        topBtn.classList.toggle("show", scrollY > 600),
+      );
+      topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+    </script>
+  </body>
+</html>
